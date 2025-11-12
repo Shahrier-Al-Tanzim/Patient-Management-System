@@ -1,0 +1,4 @@
+### Delete a patient record with id
+DELETE http://localhost:4000/patients/df134326-1a31-4ddf-b36b-caf7527553aa
+
+###

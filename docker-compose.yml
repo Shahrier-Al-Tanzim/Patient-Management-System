@@ -1,0 +1,39 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: patient-postgres
+    environment:
+      POSTGRES_USER: patient_user
+      POSTGRES_PASSWORD: patient_pass
+      POSTGRES_DB: patient_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - patient-postgres-data:/var/lib/postgresql/data
+    networks:
+      - patient-network
+
+  app:
+    build:
+      context: ./patient-service
+      dockerfile: Dockerfile
+    container_name: patient-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/patient_db
+      SPRING_DATASOURCE_USERNAME: patient_user
+      SPRING_DATASOURCE_PASSWORD: patient_pass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+    networks:
+      - patient-network
+
+volumes:
+  patient-postgres-data:
+
+networks:
+  patient-network:

@@ -1,0 +1,14 @@
+### UPDATE existing entity
+PUT http://localhost:4000/patients/509d59f3-5619-46fb-9de8-6f016919b991
+Content-Type: application/json
+
+{
+    "id": "509d59f3-5619-46fb-9de8-6f016919b991",
+    "name": "Kafka Test Updated322",
+    "email": "kafkaUpdate123@example.com",
+    "address": "123 main street",
+    "dateOfBirth": "1995-09-09"
+}
+
+
+###
