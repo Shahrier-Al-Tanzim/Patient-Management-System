@@ -14,6 +14,7 @@
         <module>auth-service</module>
         <module>billing-service</module>
         <module>patient-service</module>
+        <module>integration-test</module>
 
         <!-- add others here -->
     </modules>
